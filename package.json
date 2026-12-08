@@ -1,0 +1,13 @@
+{
+  "name": "northstar-ai",
+  "version": "1.0.0",
+  "private": true,
+  "description": "NORTHSTAR AI learning platform starter",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "dependencies": {
+    "express": "^4.21.2"
+  }
+}
