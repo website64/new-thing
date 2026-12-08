@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+
+<html lang="en">
+
+<head>
+
+<meta charset="UTF-8">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>NORTHSTAR AI</title>
+
+<style>
+
+*{box-sizing:border-box}
+
+body{margin:0;background:#07111f;color:#eef7ff;font-family:Arial,sans-serif}
+
+header{padding:24px 7%;border-bottom:1px solid #263b52;display:flex;justify-content:space-between;align-items:center}
+
+.logo{font-size:22px;font-weight:bold;letter-spacing:2px}
+
+.logo span,h1 span{color:#54d6e8}
+
+nav a{color:#b5c8dc;text-decoration:none;margin-left:18px;font-size:14px}
+
+main{max-width:1100px;margin:auto;padding:45px 22px}
+
+.hero{padding:35px 0}
+
+.eyebrow{color:#54d6e8;font-size:12px;letter-spacing:3px;font-weight:bold}
+
+h1{font-size:clamp(42px,7vw,68px);margin:15px 0}
+
+p{color:#a9bbcf;line-height:1.7}
+
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:17px}
+
+.card{background:#112239;border:1px solid #263b52;border-radius:16px;padding:23px}
+
+.card h2{font-size:20px}
+
+.symbol{font-size:28px;color:#54d6e8}
+
+button{background:#54d6e8;color:#07111f;border:0;border-radius:9px;padding:13px 19px;font-weight:bold;cursor:pointer}
+
+input{width:100%;padding:14px;background:#07111f;border:1px solid #344b63;border-radius:9px;color:white;margin:12px 0}
+
+#reply{white-space:pre-wrap;margin-top:15px;color:#e5f7ff}
+
+footer{text-align:center;padding:35px;color:#8196ac}
+
+</style>
+
+</head>
+
+<body>
+
+<header>
+
+<div class="logo">NORTHSTAR <span>AI</span></div>
+
+<nav><a href="#features">Explore</a><a href="#assistant">AI Assistant</a></nav>
+
+</header>
+
+<main>
+
+<section class="hero">
+
+<div class="eyebrow">LEARN • EXPLORE • CREATE</div>
+
+<h1>Your next big<br><span>breakthrough</span> starts here.</h1>
+
+<p>A smarter place to learn, research, create, and organize everything that moves you forward.</p>
+
+<button onclick="document.querySelector('#assistant').scrollIntoView({behavior:'smooth'})">Explore NORTHSTAR</button>
+
+</section>
+
+<section id="features" class="grid">
+
+<div class="card"><div class="symbol">✦</div><h2>AI Assistant</h2><p>Ask questions, get explanations, brainstorm ideas, and explore new topics.</p></div>
+
+<div class="card"><div class="symbol">▤</div><h2>Research Library</h2><p>Explore articles, books, notes, and useful information in one place.</p></div>
+
+<div class="card"><div class="symbol">◎</div><h2>Learning Paths</h2><p>Discover new skills and build knowledge step by step.</p></div>
+
+<div class="card"><div class="symbol">▣</div><h2>My Workspace</h2><p>Keep your ideas and projects organized in one central space.</p></div>
+
+</section>
+
+<section id="assistant" class="card" style="margin-top:22px">
+
+<div class="eyebrow">NORTHSTAR AI</div>
+
+<h2>Your learning assistant</h2>
+
+<p>What would you like to learn today?</p>
+
+<input id="question" placeholder="Ask NORTHSTAR AI a question...">
+
+<button onclick="askAI()">Ask AI</button>
+
+<div id="reply"></div>
+
+</section>
+
+</main>
+
+<footer>NORTHSTAR AI · YOUR LEARNING, IN ONE PLACE</footer>
+
+<script>
+
+async function askAI(){
+
+const question=document.getElementById('question').value.trim();
+
+const reply=document.getElementById('reply');
+
+if(!question){reply.textContent='Please enter a question.';return;}
+
+reply.textContent='Thinking...';
+
+try{
+
+const response=await fetch('/api/chat',{
+
+method:'POST',
+
+headers:{'Content-Type':'application/json'},
+
+body:JSON.stringify({message:question})
+
+});
+
+const data=await response.json();
+
+reply.textContent=data.reply||data.error||'No response received.';
+
+}catch(error){
+
+reply.textContent='The assistant is temporarily unavailable. Please try again later.';
